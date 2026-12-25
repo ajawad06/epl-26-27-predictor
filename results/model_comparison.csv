@@ -1,0 +1,8 @@
+model,accuracy,macro_f1,log_loss,rps,draws_predicted,val_log_loss
+Baseline: base rates,0.4171,0.1962,1.0823,0.2317,0,
+Logistic Regression,0.4921,0.3672,1.0104,0.2067,0,0.9459
+Decision Tree,0.5013,0.3687,1.0369,0.2133,0,0.9645
+Random Forest,0.5,0.3715,1.0176,0.2085,0,0.9538
+XGBoost,0.4961,0.3693,1.0191,0.2085,1,0.9538
+LightGBM,0.4961,0.3691,1.0203,0.2087,1,0.9556
+Benchmark: Bet365 odds,0.5145,0.3852,0.9947,0.2015,0,

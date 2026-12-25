@@ -1,0 +1,6 @@
+model,"test log-loss, football-data only","test log-loss, + Transfermarkt",change
+Logistic Regression,1.0079,1.0104,0.0025
+Decision Tree,1.0272,1.0369,0.0096
+Random Forest,1.0182,1.0176,-0.0005
+XGBoost,1.0202,1.0191,-0.0011
+LightGBM,1.021,1.0203,-0.0006

@@ -1,0 +1,24 @@
+{
+  "chosen_model": "Logistic Regression",
+  "params": {
+    "Logistic Regression": {
+      "C": 0.01
+    },
+    "Decision Tree": {
+      "max_depth": 3,
+      "min_samples_leaf": 50
+    },
+    "Random Forest": {
+      "max_depth": 10,
+      "min_samples_leaf": 30
+    },
+    "XGBoost": {
+      "max_depth": 2,
+      "n_estimators": 150
+    },
+    "LightGBM": {
+      "num_leaves": 4,
+      "n_estimators": 150
+    }
+  }
+}
