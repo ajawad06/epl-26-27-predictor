@@ -76,7 +76,7 @@ Availability was checked on 25 Dec 2026:
 | `HS`, `AS`, `HST`, `AST` | shots and shots on target |
 | `B365H`, `B365D`, `B365A` | Bet365 odds (benchmark only, never a feature) |
 
-**B. Transfermarkt `player_valuations.csv`**, 656,301 market valuations from 2004 to June 2026:
+**B. Transfermarkt `player_valuations.csv`**, 656,301 market valuations from 2000 to June 2026:
 
 | Column | Meaning |
 |---|---|
