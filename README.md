@@ -209,7 +209,7 @@ Every number on the site comes from the chosen model and `src/simulate_season.py
 Home (`web/src/components/Race.tsx`) draws each remaining result from the same match probabilities.
 
 The trophy is modelled in Blender 4.5 by `blender/trophy.py`, from measurements taken from
-photos. The finished model is saved in `web/public/models/trophy.glb`, so Blender is only
+photos. The finished model is saved in `web/src/models/trophy.glb`, so Blender is only
 needed to change it:
 
 ```
@@ -218,7 +218,8 @@ blender --background --python blender/trophy.py
 
 Blender exports a 2.2 MB file. The one in the repository was then compressed with
 [glTF Transform](https://gltf-transform.dev) (meshopt) so it loads faster. The website can read
-both versions.
+both versions. `trophy.avif` beside it is a picture of the 3D trophy, which the page shows until the
+model has loaded.
 
 The club logos in `web/src/logos/` and the lion icon come from the Premier League website. The
 logos belong to the clubs, and the lion, the trophy's design and the Premier League name belong to

@@ -5,6 +5,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { CLUB_COLOUR, clubName } from "../data";
+import { trophyModel } from "../trophyModel";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
@@ -149,7 +150,7 @@ function reflectNearby(metal: THREE.MeshStandardMaterial, picture: THREE.CubeTex
 /** Load the Blender model and add the parts that depend on our data. */
 async function loadTrophy(champions: Champion[], season: string) {
   // The file is compressed so it downloads faster. The decoder unpacks it
-  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${import.meta.env.BASE_URL}models/trophy.glb`);
+  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await trophyModel(), "");
   const names = engraving(champions, season);
   scene.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
@@ -204,8 +205,7 @@ export default function Trophy({ champions, season, winner }: { champions: Champ
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     } catch {
-      el.dataset.ready = "";
-      return; // no WebGL: the page still works without the trophy
+      return; // no WebGL: the picture of the trophy stays
     }
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -254,8 +254,9 @@ export default function Trophy({ champions, season, winner }: { champions: Champ
 
     let trophy: THREE.Object3D | null = null;
     let frame = 0, last = 0, visible = true, dead = false;
-    let speed = still ? 0 : 1; // turns to face you, then slows down
+    let speed = 0; // starts still, like the picture, then turns slowly
     let dragX: number | null = null;
+    let turning = false; // waits until the picture is gone
 
     // The ribbons and handles also show in the cup. They turn with it, so one
     // picture of them is enough: we only rotate it to match the trophy.
@@ -269,7 +270,7 @@ export default function Trophy({ champions, season, winner }: { champions: Champ
     const loop = (t: number) => {
       const dt = Math.min((t - last) / 1000, 0.05);
       last = t;
-      if (trophy && dragX === null) {
+      if (trophy && turning && dragX === null) {
         speed += ((still ? 0 : IDLE_SPEED) - speed) * (1 - Math.exp(-dt * 1.6));
         trophy.rotation.y += speed * dt;
       }
@@ -312,8 +313,9 @@ export default function Trophy({ champions, season, winner }: { champions: Champ
     });
     watcher.observe(el);
 
-    // The names need the font to be ready before they are drawn
-    document.fonts.load('600 60px "Archivo Variable"')
+    // The names need the font to be ready before they are drawn. Asking for
+    // one plain letter stops the browser downloading fonts for other alphabets too
+    document.fonts.load('600 60px "Archivo Variable"', "P")
       .then(() => loadTrophy(champions, season))
       .then((model) => {
         if (dead) return;
@@ -338,14 +340,12 @@ export default function Trophy({ champions, season, winner }: { champions: Champ
           model.rotation.y = angle;
         };
         dress.current(team.current);
-        trophy.rotation.y = -0.75;
-        el.dataset.ready = "";
+        trophy.rotation.y = 0; // facing the front, like the picture
         draw();
+        el.dataset.ready = "";
+        setTimeout(() => { turning = true; }, 350);
       })
-      .catch((e) => {
-        el.dataset.ready = ""; // takes the loading note away
-        console.error("Could not load the trophy", e);
-      });
+      .catch((e) => console.error("Could not load the trophy", e)); // the picture stays
 
     return () => {
       dead = true;
@@ -375,7 +375,7 @@ export default function Trophy({ champions, season, winner }: { champions: Champ
   }, [winner]);
 
   return (
-    <div ref={host} className="trophy" role="img"
+    <div ref={host} className="trophy-3d" role="img"
       aria-label={`The Premier League trophy, turning slowly, with ribbons in ${winner} colours.`} />
   );
 }

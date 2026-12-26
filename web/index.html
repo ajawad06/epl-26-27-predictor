@@ -6,10 +6,40 @@
     <meta name="description" content="Who wins the 2026/27 Premier League? A predicted table, match predictions and squad values." />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
     <title>Premier League 26/27 Predictor</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- The top of Home is written here so it shows before the code has downloaded.
+         React then replaces it with the same thing, so keep it matching Home.tsx and the menu in App.tsx -->
+    <div id="root">
+      <header class="topbar">
+        <div class="wrap">
+          <nav class="nav" aria-label="Pages">
+            <a href="#/" class="active">Home</a>
+            <a href="#/dashboard">Dashboard</a>
+            <a href="#/predictor">Predictor</a>
+            <a href="#/squads">Squads</a>
+            <a href="#/about">About</a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <section class="stage">
+          <h1 class="poster" aria-label="Premier League 26/27"><span>Premier</span><span>League</span><span>26</span><span>27</span></h1>
+          <div class="trophy"><img src="/src/models/trophy.avif" alt="The Premier League trophy" fetchpriority="high" /></div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // The other pages show a short message instead
+      function waiting() {
+        const page = document.querySelector("#root > main");
+        if (page && location.hash.length > 2) page.innerHTML = '<div class="loading"><p>Loading the forecast…</p></div>';
+      }
+      waiting();
+      addEventListener("hashchange", waiting);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

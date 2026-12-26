@@ -80,11 +80,12 @@ footer :focus-visible { outline-color: #fff; }
 /* Home: the trophy photographed in a studio, cutting through a poster */
 .stage { position: relative; overflow: hidden; height: clamp(560px, calc(100svh - 118px), 940px); }
 .trophy { position: absolute; inset: 0; margin: auto; height: min(100%, 62vw); } /* never wider than the gap in the title */
-.trophy canvas { display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 700ms ease-out; }
-.trophy[data-ready] canvas { opacity: 1; }
-/* A note on slow connections. It waits a moment so fast ones never see it */
-.trophy:not([data-ready])::after { content: "Loading the trophy…"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); animation: appear 300ms 800ms backwards; }
-@keyframes appear { from { opacity: 0; } }
+.trophy-3d { position: absolute; inset: 0; }
+.trophy canvas { display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 300ms ease-out; }
+.trophy-3d[data-ready] canvas { opacity: 1; }
+/* The picture is framed like the 3D view, so nothing moves when they swap */
+.trophy img { position: absolute; left: 50%; top: 0; translate: -50%; height: 100%; aspect-ratio: 14 / 11; pointer-events: none; }
+.trophy:has([data-ready]) img { visibility: hidden; transition: visibility 0s 300ms; }
 .trophy canvas:active { cursor: grabbing; }
 .poster {
   position: absolute; inset: 0; pointer-events: none;

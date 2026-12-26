@@ -4,9 +4,16 @@ import { lazy, Suspense, useState } from "react";
 import NextGames from "../components/NextGames";
 import Race from "../components/Race";
 import { useData } from "../data";
+import picture from "../models/trophy.avif";
+import { trophyModel } from "../trophyModel";
 
-// The 3D code is large, so it loads after the page
-const Trophy = lazy(() => import("../components/Trophy"));
+// The 3D trophy is a big download, so a picture of it stands there until it is ready
+const load3D = () => {
+  trophyModel().catch(() => {}); // Trophy.tsx reports the error
+  return import("../components/Trophy");
+};
+const Trophy = lazy(load3D);
+if (location.hash.length <= 2) load3D(); // on Home, start without waiting for the data
 
 export default function Home() {
   const { season } = useData();
@@ -20,9 +27,12 @@ export default function Home() {
         <h1 className="poster" aria-label="Premier League 26/27">
           {["Premier", "League", "26", "27"].map((part) => <span key={part} aria-hidden="true">{part}</span>)}
         </h1>
-        <Suspense fallback={<div className="trophy" />}>
-          <Trophy champions={season.champions} season={season.season} winner={winner} />
-        </Suspense>
+        <div className="trophy">
+          <img src={picture} alt="" decoding="sync" />
+          <Suspense fallback={null}>
+            <Trophy champions={season.champions} season={season.season} winner={winner} />
+          </Suspense>
+        </div>
       </section>
       <Race onWinner={setWinner} />
       <NextGames />

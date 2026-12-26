@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { HashRouter, Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { DataContext, loadData, longDate, type AppData } from "./data";
+import { DataContext, longDate, type AppData } from "./data";
 import { TipProvider } from "./components/ui";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
@@ -37,17 +37,7 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
-  const [data, setData] = useState<AppData | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    loadData().then(setData).catch((e) => setError(String(e.message ?? e)));
-  }, []);
-
-  if (error) return <div className="loading"><p>Could not load the forecast. {error}</p></div>;
-  if (!data) return <div className="loading"><p>Loading the forecast…</p></div>;
-
+export default function App({ data }: { data: AppData }) {
   return (
     <DataContext.Provider value={data}>
       <TipProvider>

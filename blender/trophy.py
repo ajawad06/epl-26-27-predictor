@@ -18,7 +18,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "web" / "public" / "models" / "trophy.glb"
+OUT = ROOT / "web" / "src" / "models" / "trophy.glb"
 SEGMENTS = 96
 
 
