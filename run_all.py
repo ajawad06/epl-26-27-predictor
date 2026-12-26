@@ -6,7 +6,7 @@ Add --refresh to download this week's results first.
 import argparse
 import time
 
-from src import data_pipeline, download, features, simulate_season, train_models
+from src import data_pipeline, download, export_web, features, simulate_season, train_models
 
 STEPS = [
     ("0. Download raw data", None),
@@ -14,6 +14,7 @@ STEPS = [
     ("2. Pre-match features and time-based split", features.main),
     ("3. Train and compare models", train_models.main),
     ("4. Monte Carlo season simulation", simulate_season.main),
+    ("5. Export JSON for the website", export_web.main),
 ]
 
 if __name__ == "__main__":

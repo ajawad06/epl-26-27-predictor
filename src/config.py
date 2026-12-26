@@ -34,7 +34,7 @@ FOOTBALL_DATA_URL = "https://www.football-data.co.uk/mmz4281/{code}/E0.csv"
 
 # Transfermarkt open dataset (github.com/dcaribou/transfermarkt-datasets)
 TRANSFERMARKT_URL = "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/{name}.csv.gz"
-TRANSFERMARKT_FILES = ["player_valuations", "clubs", "games"]
+TRANSFERMARKT_FILES = ["player_valuations", "clubs", "games", "players"]   # players: names for the website
 
 # Full fixture list for this season, used to find the games still to play
 FIXTURES_URL = "https://fixturedownload.com/feed/json/epl-{season}"
