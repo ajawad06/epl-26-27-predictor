@@ -1,0 +1,324 @@
+/* One set of tokens for the whole site */
+:root {
+  --bg: #dfe2e2;          /* studio backdrop, same grey behind the trophy */
+  --ink: #15181a;
+  --ink-2: #4f5659;
+  --ink-3: #7b8285;
+  --line: #cbd0d1;
+  --pitch: #0b6b45;       /* focus rings */
+
+  --edge: max(18px, 3vw); /* every page shares this left edge */
+  --body: "Archivo Variable", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--body);
+}
+a { color: var(--pitch); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--pitch); outline-offset: 2px; border-radius: 4px; }
+.wrap { padding-inline: var(--edge); }
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.topbar .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: start; height: 60px; }
+.wordmark {
+  font: 700 17px/1 var(--body); color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.nav { grid-column: 2; display: flex; gap: 2px; } /* always in the middle, with or without the site name */
+.nav a {
+  text-decoration: none; color: var(--ink-2); padding: 7px 12px; border-radius: 7px;
+  font-weight: 500;
+}
+.nav a:hover { color: var(--ink); }
+.nav a.active { color: var(--ink); font-weight: 650; }
+
+h1, h2, h3 { margin: 0; }
+.crest { width: 24px; height: 24px; object-fit: contain; flex: none; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A club's name that opens a list, in the type size around it */
+.club-select { position: relative; display: inline-flex; max-width: 100%; }
+.club-select select { appearance: none; word-spacing: 0.06em; border: 0; background: none; margin: 0; padding: 0 0.95em 0 0; font: inherit; letter-spacing: inherit; color: inherit; max-width: 100%; field-sizing: content; text-overflow: ellipsis; cursor: pointer; }
+.club-select option { font: 500 16px var(--body); letter-spacing: 0; color: var(--ink); background: #fff; }
+.club-select::after { content: ""; position: absolute; right: 0.24em; top: 50%; width: 0.26em; height: 0.26em; margin-top: -0.17em; border: solid; border-width: 0 0.085em 0.085em 0; transform: rotate(45deg); pointer-events: none; }
+
+/* Tooltip */
+.tip {
+  position: fixed; z-index: 100; pointer-events: none; transform: translate(-50%, calc(-100% - 10px));
+  background: var(--ink); color: #fff; padding: 7px 10px; border-radius: 7px;
+  font-size: 12.5px; line-height: 1.4; white-space: nowrap; box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+}
+.tip b { font-weight: 600; }
+
+/* Footer */
+footer { background: var(--ink); color: #b9c0c2; font-size: 17px; }
+footer .wrap { display: grid; grid-template-columns: 1fr auto auto; gap: 56px clamp(40px, 6vw, 104px); padding-block: 72px 40px; }
+footer p { margin: 0; }
+footer a { color: #fff; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+footer a:hover { text-decoration-thickness: 2px; }
+footer :focus-visible { outline-color: #fff; }
+.member { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-top: 9px; }
+.member b { color: #fff; font-size: 19px; font-weight: 620; line-height: 1.3; letter-spacing: -0.01em; }
+.foot-list { display: grid; align-content: start; gap: 9px; }
+.foot-list p { margin-bottom: 5px; }
+.foot-list a { width: fit-content; font-weight: 550; text-decoration: none; }
+.foot-list a:hover { text-decoration: underline; }
+.foot-note { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; font-size: 15px; }
+
+.loading { min-height: 60vh; display: grid; place-items: center; color: var(--ink-2); }
+
+/* Home: the trophy photographed in a studio, in front of a poster */
+.stage { position: relative; overflow: hidden; height: clamp(560px, calc(100svh - 118px), 940px); }
+.trophy { position: absolute; inset: 0 0 0 48%; opacity: 0; transition: opacity 700ms ease-out; }
+.trophy[data-ready] { opacity: 1; }
+.trophy canvas { display: block; cursor: grab; touch-action: pan-y; }
+.trophy canvas:active { cursor: grabbing; }
+.poster {
+  position: absolute; inset: 0; pointer-events: none; padding-left: var(--edge); margin-left: -0.065em;
+  display: flex; flex-direction: column; justify-content: center;
+  font: 760 min(18.6vw, 30.5svh)/0.93 var(--body); letter-spacing: -0.055em;
+}
+
+/* Home: every club's place through the season */
+.race-stage { padding: 76px 0 40px; overflow: hidden; }
+.section-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 26px; min-height: 52px; }
+.section-top h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 720; font-variant-numeric: tabular-nums; }
+.section-top p { margin: 0; color: var(--ink-2); font-size: 17px; }
+.section-top button { margin-left: auto; border: 0; background: none; padding: 6px 0; font-weight: 600; font-size: 17px; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
+/* Lines run in from the left edge of the screen and stop where the names need room */
+.race-field { position: relative; height: clamp(540px, calc(100svh - 215px), 800px); margin-right: calc(var(--edge) + 185px); }
+.race-field svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.race-field path { fill: none; stroke: #c3c9ca; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: opacity 200ms, stroke-width 200ms; }
+.race-field path.top { stroke: var(--club); stroke-width: 4; }
+.race-field path.on { stroke: var(--club); stroke-width: 7; }
+.race-field[data-focus] path:not(.on) { opacity: 0.25; }
+.race-head { position: absolute; width: 32px; height: 32px; margin: -16px; }
+.race-head .crest { width: 100%; height: 100%; }
+.race-head b { position: absolute; left: 42px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 15px; font-weight: 600; }
+
+/* Home: the next round, one band per game */
+.next-games { padding: 76px 0 72px; }
+.next-games ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.next-games a { display: flex; height: clamp(52px, 7.2svh, 72px); color: inherit; text-decoration: none; }
+.next-games a > span { flex: none; display: flex; align-items: center; transition: width 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.game-side { padding-left: var(--edge); background: var(--club); color: var(--on-club); font-size: clamp(15px, 1.6vw, 25px); font-weight: 680; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; }
+.game-side:last-child { justify-content: flex-end; padding: 0 var(--edge) 0 0; }
+.game-gap { justify-content: space-between; padding-inline: 12px; }
+.game-gap .crest { width: 44px; height: 44px; }
+.game-gap time { color: var(--ink-2); font-size: 15px; font-weight: 550; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.next-games a:hover .game-side { filter: brightness(1.12); }
+
+/* Dashboard, Predictor and Squads: a poster title, then bands of club colour */
+.page-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 40px; padding-block: 26px 22px; }
+.page-top h1 { font: 720 clamp(28px, 2.8vw, 40px)/1.1 var(--body); letter-spacing: -0.03em; }
+.page-top p { margin: 0 0 0.3em; color: var(--ink-2); font-size: 15px; }
+.band-section { padding-top: 48px; }
+.band-section .section-top { margin-bottom: 14px; min-height: 0; }
+.band-section h2 { font-size: 24px; letter-spacing: -0.02em; }
+.band-section .section-top p { font-size: 15px; }
+main > :last-child:not(.next-games) { padding-bottom: 60px; }
+
+/* Dashboard: each club's points as a band, solid for won and light for expected */
+.final { --room: calc(100% - var(--edge) - 250px); list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.final li { display: flex; align-items: center; height: clamp(27px, 3.25svh, 34px); }
+.final li:nth-child(5), .final li:nth-child(18) { margin-top: 14px; } /* the top four and the bottom three stand apart */
+.final-bar { flex: none; width: calc(var(--room) * var(--share)); height: 100%; margin-right: 10px; background: color-mix(in srgb, var(--club) 42%, var(--bg)); transition: width 1000ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.final-bar i { display: block; height: 100%; background: var(--club); }
+.final .crest { width: 25px; height: 25px; margin-right: 9px; }
+.final b { word-spacing: 0.06em; font-size: 16px; font-weight: 640; letter-spacing: -0.01em; white-space: nowrap; }
+.final-points { margin-left: 12px; color: var(--ink-2); font-size: 16px; font-variant-numeric: tabular-nums; }
+
+/* Dashboard: every club against every place */
+.positions { display: grid; gap: 3px; }
+.positions > * { display: grid; grid-template-columns: 178px repeat(20, minmax(0, 1fr)); gap: 3px; margin: 0; }
+.positions p { color: var(--ink-2); font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
+.positions i { height: clamp(25px, 3.2svh, 32px); }
+.positions i:hover { outline: 2px solid var(--ink); }
+.positions :nth-child(6):not(div), .positions :nth-child(19):not(div) { margin-left: 8px; } /* top four and bottom three stand apart */
+.positions-club { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.positions-club b { font-size: 15px; font-weight: 620; }
+
+/* Dashboard: Elo lines, drawn like the race on Home */
+.elo { position: relative; margin-top: 28px; height: clamp(240px, 34svh, 320px); margin-right: calc(var(--edge) + 80px); }
+.elo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.elo path { fill: none; stroke: #c3c9ca; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.elo path.hit { stroke: transparent; stroke-width: 14; cursor: pointer; pointer-events: stroke; }
+.elo g:hover path:first-child { stroke: var(--ink-3); stroke-width: 3; }
+.elo path.on { stroke: var(--club); stroke-width: 4; pointer-events: none; }
+.elo-end { position: absolute; left: 100%; display: flex; align-items: center; gap: 8px; transform: translate(-4px, -50%); font-size: 16px; font-variant-numeric: tabular-nums; }
+.elo-end .crest { width: 30px; height: 30px; }
+
+.results { list-style: none; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 24px; }
+.results li { display: flex; align-items: center; gap: 10px; }
+.results b { font-size: 20px; line-height: 1; font-weight: 680; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.results .crest { width: 28px; height: 28px; }
+
+/* Predictor, Squads and About sit in a centred block */
+.centred { max-width: calc(1080px + 2 * var(--edge)); margin: 0 auto; padding-inline: var(--edge); }
+.centred .wrap { padding-inline: 0; }
+
+/* Predictor: the game split between two colours */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding-block: 24px 18px; font-size: clamp(22px, 2.2vw, 32px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+.versus-club { display: flex; align-items: center; gap: 0.35em; min-width: 0; }
+.versus-club:last-child { justify-content: flex-end; }
+.versus .crest { width: 1.55em; height: 1.55em; }
+.versus button { border: 0; background: none; width: 40px; height: 40px; padding: 0; font-size: 22px; line-height: 1; cursor: pointer; border-radius: 50%; }
+.versus button:hover { background: var(--line); }
+.chances { display: flex; height: clamp(130px, 20svh, 180px); }
+.chance { flex: none; container-type: size; display: flex; align-items: flex-end; padding: 0; background: var(--club); color: var(--on-club); transition: width 600ms cubic-bezier(0.2, 0.8, 0.2, 1), background 300ms; }
+.chance b { padding: 0 0 0.16em 20px; font-size: clamp(14px, 30cqw, 56px); line-height: 1; font-weight: 720; letter-spacing: -0.04em; }
+.chance:last-child { justify-content: flex-end; }
+.chance:last-child b { padding: 0 20px 0.16em 0; }
+@container (max-width: 90px) { .chance:not(.draw) b { padding-inline: 8px; } }
+@container (max-width: 34px) { .chance:not(.draw) b { padding-inline: 2px; } }
+.chance.draw { background: none; color: var(--ink-2); flex-direction: column; align-items: center; justify-content: center; }
+.chance.draw b { padding: 0; font-size: clamp(18px, 18cqw, 30px); letter-spacing: -0.03em; }
+.chance.draw small { font-size: 15px; margin-top: 2px; }
+.chances-note { margin: 12px 0 0; color: var(--ink-2); font-size: 15px; }
+.edges { display: grid; gap: 14px; }
+.edge p { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; margin: 0 0 4px; font-size: 15px; }
+.edge p b { font-size: 16px; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.edge p b:last-child { text-align: right; }
+.edge-band { display: flex; height: 14px; }
+.edge-band i { background: var(--club); transition: width 600ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.edge-band i + i { border-left: 4px solid var(--bg); }
+
+/* Squads: the clubs, then the picked club's players on a pitch */
+.squads { display: grid; grid-template-columns: 370px minmax(0, 1fr); gap: 40px 56px; }
+.squads button { border: 0; background: none; padding: 0; cursor: pointer; }
+.squads i { display: block; background: var(--club); }
+.club-list { display: grid; align-content: start; gap: 2px; margin-inline: -10px; }
+.club-list button { display: grid; grid-template-columns: 24px 142px 1fr 42px; align-items: center; gap: 10px; height: 31px; padding-inline: 10px; border-radius: 6px; text-align: left; font-size: 14px; font-variant-numeric: tabular-nums; }
+.club-list button:hover { background: #d3d7d8; }
+.club-list button[aria-pressed="true"] { background: #c9cfd0; }
+.club-list b { font-weight: 550; white-space: nowrap; }
+.club-list button[aria-pressed="true"] b { font-weight: 720; }
+.club-list i { height: 12px; width: calc(100% * var(--share)); transition: width 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.club-list button > span:last-child { text-align: right; }
+.club-detail { scroll-margin-top: 90px; }
+.club-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.club-head .crest { width: 40px; height: 40px; }
+.club-head h2 { min-width: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; }
+.club-head > span { margin-left: auto; white-space: nowrap; font-size: 16px; }
+.club-detail > p, .squads-note { margin: 10px 0 0; color: var(--ink-2); font-size: 14px; }
+.squads-note { margin-top: 36px; }
+.club-detail h3 { margin: 22px 0 12px; font-size: 16px; font-weight: 660; }
+.club-detail h3 span { margin-left: 10px; color: var(--ink-2); font-size: 14px; font-weight: 400; }
+ul.pitch { position: relative; list-style: none; margin: 0; padding: 0; height: 480px; color: #fff; background: #1c6b45 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke='%23fff' stroke-opacity='.45'><g stroke-width='2'><path vector-effect='non-scaling-stroke' d='M3 3H97V97H3ZM3 50H97M24 3V17H76V3M37 3V8H63V3M24 97V83H76V97M37 97V92H63V97'/><ellipse vector-effect='non-scaling-stroke' cx='50' cy='50' rx='12' ry='12.5'/></g></svg>") center / 100% 100%; }
+ul.pitch li { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 4px; font-size: 14px; line-height: 1.15; font-weight: 600; text-align: center; }
+ul.pitch b { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #fff; background: var(--club); color: var(--on-club); font-size: 12px; font-weight: 700; }
+ul.pitch .empty { border: 2px dashed rgb(255 255 255 / 0.5); background: none; }
+.seasons-field { position: relative; display: flex; align-items: flex-end; gap: 4px; height: 96px; }
+.seasons-field i { flex: 1; transition: height 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.seasons-field hr { position: absolute; left: 0; right: 0; height: 2px; margin: 0; border: 0; pointer-events: none; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, var(--bg) 6px 10px); }
+/* Seasons in a lower division, with the reason written in when it fits */
+.seasons-away { flex: 1; min-width: 0; height: 26px; container-type: inline-size; border-bottom: 2px solid var(--ink-3); color: var(--ink-2); font-size: 13px; text-align: center; }
+@container (max-width: 165px) { .seasons-away > span { display: none; } }
+.seasons p { display: flex; justify-content: space-between; margin: 6px 0 0; color: var(--ink-2); font-size: 13px; }
+
+/* About: one step per row, words on the left and a drawing on the right */
+.step { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px 64px; align-items: center; padding-block: 30px; }
+.step h2 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.step > div:first-child > p { margin: 8px 0 0; color: var(--ink-2); }
+.step a { display: inline-block; margin-top: 8px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+.about-key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 10px 0 0; font-size: 14px; }
+.about-club { display: inline-flex; align-items: center; gap: 7px; white-space: pre; }
+.about-club i { width: 12px; height: 12px; background: var(--club); }
+.about-club .crest { width: 20px; height: 20px; }
+.results-map { display: grid; gap: 4px; color: var(--ink-2); font-size: 13px; line-height: 1.2; }
+.results-map svg { display: block; width: 100%; height: 176px; }
+.results-map path { fill: var(--club); }
+.results-map .rest { fill: #c5cbcc; }
+.clues { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.clues .crest { width: 34px; height: 34px; margin: 0 auto 4px; }
+.clues td { width: 92px; padding: 4px 0; text-align: center; font-size: 20px; line-height: 1.3; font-weight: 680; letter-spacing: -0.01em; }
+.clues tbody th { color: var(--ink-2); font-weight: 400; }
+.clues thead td { width: auto; }
+.about-chances p { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; margin: 0 0 8px; font-size: 14px; line-height: 1.3; }
+.about-chances span:nth-child(2) { text-align: center; color: var(--ink-2); }
+.about-chances span:last-child { text-align: right; }
+.about-chances b { display: block; font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
+.about-chances div { display: flex; height: 40px; }
+.about-chances i { background: var(--club); transition: width 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.about-chances .draw { background: none; }
+.champions { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; }
+.champions i { aspect-ratio: 1; background: var(--club); opacity: 0; transition: opacity 200ms; }
+.champions.seen i { opacity: 1; }
+.accuracy { display: grid; gap: 8px; margin: 0; }
+.accuracy > div { display: grid; grid-template-columns: 200px 1fr; align-items: center; }
+.accuracy dd { display: flex; align-items: center; gap: 10px; margin: 0; font-variant-numeric: tabular-nums; }
+.accuracy i { height: 22px; background: #a9b1b3; transition: width 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.accuracy .us { font-weight: 680; }
+.accuracy .us i { background: var(--ink); }
+.about-note { margin: 16px 0 0; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .step { grid-template-columns: minmax(0, 1fr); padding-block: 24px; }
+  .topbar .wrap { grid-template-columns: 1fr; justify-items: center; gap: 4px; height: auto; padding-block: 10px 8px; }
+  .nav { grid-column: 1; }
+  footer .wrap { grid-template-columns: auto 1fr; gap: 40px 56px; padding-block: 52px 32px; }
+  .foot-team { grid-column: 1 / -1; }
+  .game-side { font-size: 0; } /* the badges name the clubs, there is no room for words */
+  .final { --room: calc(100% - var(--edge) - 196px); }
+  .stage { display: flex; flex-direction: column-reverse; height: auto; padding-top: 62vw; }
+  .trophy { position: relative; inset: auto; height: clamp(440px, 58svh, 640px); }
+  .poster { font-size: 25vw; justify-content: flex-start; }
+  .versus { grid-template-columns: minmax(0, 1fr) auto; font-size: 24px; gap: 4px 12px; padding-block: 16px 18px; }
+  .versus-club:first-child { grid-column: 1; }
+  .versus-club:last-child { grid-column: 1; grid-row: 2; flex-direction: row-reverse; justify-content: flex-end; }
+  .versus button { grid-column: 2; grid-row: 1 / 3; transform: rotate(90deg); }
+  .positions { gap: 2px; }
+  .positions > * { grid-template-columns: 28px repeat(20, minmax(0, 1fr)); gap: 2px; }
+  .positions-club b { display: none; }
+  .positions p { font-size: 11px; }
+  .results { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .squads.list, .squads.pitch { grid-template-columns: minmax(0, 1fr); }
+  .squads { grid-template-columns: minmax(0, 1fr); }
+  .squads .club-detail { order: -1; } /* the club's name opens the list of clubs, so show it first */
+}
+@media (max-width: 640px) {
+  .nav a { padding-inline: 8px; }
+  .accuracy > div { grid-template-columns: 1fr; }
+  .clues td { width: 64px; font-size: 18px; }
+  .champions { gap: 3px; }
+  .nav a { padding: 7px 9px; font-size: 14px; }
+  .race-stage { padding: 44px 0 40px; }
+  .next-games { padding: 44px 0; }
+  .next-games a { height: 46px; }
+  .game-gap { padding-inline: 5px; }
+  .game-gap .crest { width: 30px; height: 30px; }
+  .game-gap time { display: none; }
+  .section-top button { margin-left: 0; }
+  .race-field { height: 600px; margin-right: 34px; }
+  .race-head { width: 26px; height: 26px; margin: -13px; }
+  .race-head b { display: none; }
+  .page-top { padding-block: 14px 18px; }
+  .band-section { padding-top: 40px; }
+  .final-bar { margin-right: 8px; }
+  .final b, .final-points { font-size: 15px; margin-left: 0; }
+  .final-points { padding-left: 8px; }
+  .elo { height: 230px; }
+  .positions p span:not(:nth-child(2)):not(:nth-child(5)):not(:nth-child(11)):not(:nth-child(18)):not(:nth-child(21)) { visibility: hidden; }
+  .positions :nth-child(6):not(div), .positions :nth-child(19):not(div) { margin-left: 4px; }
+  .chances { height: 140px; }
+  .club-head { flex-wrap: wrap; }
+  .club-head h2 { font-size: 24px; }
+  .club-detail h3 span { display: block; margin: 2px 0 0; }
+  ul.pitch { height: 520px; }
+  ul.pitch li { font-size: 12px; width: 84px; }
+  ul.pitch b { width: 46px; height: 46px; font-size: 12px; }
+  .seasons-field { gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
