@@ -79,9 +79,12 @@ footer :focus-visible { outline-color: #fff; }
 
 /* Home: the trophy photographed in a studio, in front of a poster */
 .stage { position: relative; overflow: hidden; height: clamp(560px, calc(100svh - 118px), 940px); }
-.trophy { position: absolute; inset: 0 0 0 48%; opacity: 0; transition: opacity 700ms ease-out; }
-.trophy[data-ready] { opacity: 1; }
-.trophy canvas { display: block; cursor: grab; touch-action: pan-y; }
+.trophy { position: absolute; inset: 0 0 0 48%; }
+.trophy canvas { display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 700ms ease-out; }
+.trophy[data-ready] canvas { opacity: 1; }
+/* A note on slow connections. It waits a moment so fast ones never see it */
+.trophy:not([data-ready])::after { content: "Loading the trophy…"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); animation: appear 300ms 800ms backwards; }
+@keyframes appear { from { opacity: 0; } }
 .trophy canvas:active { cursor: grabbing; }
 .poster {
   position: absolute; inset: 0; pointer-events: none; padding-left: var(--edge); margin-left: -0.065em;

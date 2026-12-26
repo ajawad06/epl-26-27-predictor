@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <section className="stage">
         <h1 className="poster"><span>Premier</span> <span>League</span> <span>26/27</span></h1>
-        <Suspense fallback={null}>
+        <Suspense fallback={<div className="trophy" />}>
           <Trophy champions={season.champions} season={season.season} winner={winner} />
         </Suspense>
       </section>

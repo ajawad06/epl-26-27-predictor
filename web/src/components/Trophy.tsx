@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { CLUB_COLOUR, clubName } from "../data";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 export interface Champion {
   season: string;
@@ -147,7 +148,8 @@ function reflectNearby(metal: THREE.MeshStandardMaterial, picture: THREE.CubeTex
 
 /** Load the Blender model and add the parts that depend on our data. */
 async function loadTrophy(champions: Champion[], season: string) {
-  const { scene } = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}models/trophy.glb`);
+  // The file is compressed so it downloads faster. The decoder unpacks it
+  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${import.meta.env.BASE_URL}models/trophy.glb`);
   const names = engraving(champions, season);
   scene.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
@@ -202,6 +204,7 @@ export default function Trophy({ champions, season, winner }: { champions: Champ
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     } catch {
+      el.dataset.ready = "";
       return; // no WebGL: the page still works without the trophy
     }
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -339,7 +342,10 @@ export default function Trophy({ champions, season, winner }: { champions: Champ
         el.dataset.ready = "";
         draw();
       })
-      .catch((e) => console.error("Could not load the trophy", e));
+      .catch((e) => {
+        el.dataset.ready = ""; // takes the loading note away
+        console.error("Could not load the trophy", e);
+      });
 
     return () => {
       dead = true;

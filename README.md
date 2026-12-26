@@ -216,6 +216,10 @@ needed to change it:
 blender --background --python blender/trophy.py
 ```
 
+Blender exports a 2.2 MB file. The one in the repository was then compressed with
+[glTF Transform](https://gltf-transform.dev) (meshopt) so it loads faster. The website can read
+both versions.
+
 The club logos in `web/public/logos/` and the lion icon come from the Premier League website. The
 logos belong to the clubs, and the lion, the trophy's design and the Premier League name belong to
 the Premier League.
