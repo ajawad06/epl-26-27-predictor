@@ -18,8 +18,8 @@ const PAGES = [
 
 // Shown in the footer. A link that is left empty is not shown.
 const TEAM = [
-  { name: "Abdullah Jawad", github: "https://github.com/ajawad06", linkedin: "" },
-  { name: "Muhammad Fasih ul Islam", github: "", linkedin: "" },
+  { name: "Abdullah Jawad", github: "https://github.com/ajawad06", linkedin: "https://www.linkedin.com/in/ajawad06" },
+  { name: "Muhammad Fasih ul Islam", github: "https://github.com/Fasih-ulislam", linkedin: "https://www.linkedin.com/in/muhammad-fasih-cs/" },
 ];
 
 // Where the data comes from, also shown in the footer

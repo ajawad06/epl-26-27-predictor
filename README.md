@@ -19,7 +19,7 @@ club winning the title, finishing in the top 4 and being relegated
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python run_all.py            # about 1 minute
+.venv\Scripts\python run_all.py            # a few minutes
 .venv\Scripts\python run_all.py --refresh  # re-download this week's results first
 ```
 
