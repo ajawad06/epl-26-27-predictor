@@ -1,6 +1,6 @@
 # Premier League 2026/27 Predictor
 
-CS 245 Machine Learning Lab · Abdullah Jawad (502038), Muhammad Fasih ul Islam (502518)
+Machine Learning Project
 
 ## Problem
 
@@ -23,6 +23,15 @@ python -m venv .venv
 .venv\Scripts\python run_all.py --refresh  # re-download this week's results first
 ```
 
+Then open the website (needs Node.js 20 or newer):
+
+```powershell
+cd web
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # static site in web/dist/, can be hosted anywhere
+```
+
 To go through the model training step by step, open `notebooks/model_comparison.ipynb`
 in VS Code or Jupyter after running the pipeline once. It uses the same model code as
 `src/train_models.py` and saves the same results.
@@ -38,7 +47,9 @@ src/features.py         step 2: pre-match features (Elo, form, squad value) + ti
 src/train_models.py     step 3: 5 models + 2 baselines on the same split -> results/
 notebooks/model_comparison.ipynb  step 3 as a notebook, with tables and charts inline
 src/simulate_season.py  step 4: Monte Carlo season, backtests, live forecast -> results/
-run_all.py              runs steps 0-4 in order
+src/export_web.py       step 5: JSON for the website -> web/public/data/
+run_all.py              runs steps 0-5 in order
+web/                    React website (Vite + TypeScript), reads web/public/data/
 ```
 
 ## Datasets
@@ -72,6 +83,10 @@ Availability was checked on 25 Dec 2026:
 | `player_id`, `date` | which player, valued when |
 | `market_value_in_eur` | Transfermarkt market value |
 | `current_club_name` | the club the player was at **on that date** |
+
+The website also uses two more files from the same Transfermarkt dataset, for display
+only: `players.csv` (player names, positions, ages) and `clubs.csv` (stadium and capacity).
+Neither is a model feature.
 
 ### How they are merged
 
@@ -140,7 +155,7 @@ ordered, so predicting a draw when the home side wins counts as "less wrong" tha
 an away win.
 
 **Why Logistic Regression:** it has the lowest validation log-loss, the criterion fixed in
-advance, and it also has the lowest test log-loss and RPS. The simulator needs *calibrated
+advance, and it also has the lowest test log-loss and RPS. The season forecast needs *calibrated
 probabilities*, not just the most likely outcome, so log-loss is the right criterion. The tree
 models reach slightly higher accuracy, but their probabilities are worse. The two strongest
 features, Elo difference and squad-value difference, have a nearly linear effect, which suits
@@ -177,12 +192,41 @@ Arsenal 83% for the title; Arsenal, Man City, Brighton and Liverpool most likely
 Ipswich, Coventry and Crystal Palace most likely relegated. See
 `forecast_2026_27_probabilities.png` and `forecast_2026_27_positions.png`.
 
+## Website (`web/`)
+
+A React site that shows the results. It has no Python backend: `src/export_web.py` writes
+three JSON files and the browser does the rest.
+
+| Page | What it shows |
+|---|---|
+| Home | a poster with a turning 3D model of the Premier League trophy (the names on its base come from our match data), then the season as a race: real places for the matchweeks played, the rest played out from the model's chances, and the winner's colours on the trophy's ribbons. Below it are the next round's games as bands of club colour, where a wider band means a likelier win. Clicking a game opens it in the Predictor |
+| Dashboard | the predicted final table, with points won so far and points expected (hover a club for its points range and its title, top 4 and relegation chances), then a grid with each club's chance of finishing in every place, Elo through the season and the latest results |
+| Predictor | pick any home and away club to get the model's chances and the features behind them |
+| Squads | every club's squad value in a list. Pick a club to see its most valuable player in each position on a pitch, and its squad value by season |
+| About | how it works. Pick two clubs and follow their game from past results to the final table, and how well the model did on seasons it had not learned from |
+
+Every number on the site comes from the chosen model and `src/simulate_season.py`. The race on
+Home (`web/src/components/Race.tsx`) draws each remaining result from the same match probabilities.
+
+The trophy is modelled in Blender 4.5 by `blender/trophy.py`, from measurements taken from
+photos. The finished model is saved in `web/public/models/trophy.glb`, so Blender is only
+needed to change it:
+
+```
+blender --background --python blender/trophy.py
+```
+
+The club logos in `web/public/logos/` and the lion icon come from the Premier League website. The
+logos belong to the clubs, and the lion, the trophy's design and the Premier League name belong to
+the Premier League.
+We use them here for a class project only.
+
 ## Limitations
 
 - The Transfermarkt mirror was last updated in June 2026, so 2026/27 squad values miss the
   summer 2026 transfer window.
-- Promoted clubs have thin Transfermarkt coverage (Hull has 9 valued players), which can
-  undervalue them.
+- Promoted clubs have thin Transfermarkt coverage (the December 2026 snapshot has prices for
+  only 11 Hull players), which can undervalue them.
 - Features for future fixtures are frozen at the cutoff date. Ratings do not update inside a
   simulated season.
 - We simulate results, not scores, so ties on points are broken by current goal difference.
@@ -192,13 +236,5 @@ Ipswich, Coventry and Crystal Palace most likely relegated. See
 - football-data.co.uk, *England Football Results and Betting Odds*, https://www.football-data.co.uk/englandm.php
 - D. Cariboo, *transfermarkt-datasets*, https://github.com/dcaribou/transfermarkt-datasets (data from transfermarkt.com)
 - fixturedownload.com, *Premier League 2026/27 fixtures*, https://fixturedownload.com/
+- Trophy facts: Premier League, https://www.premierleague.com/en/news/1608983. Photos used as reference: Wikimedia Commons, *Trophy of FA Premier League in Singapore, 2023* and *GoldInvinciblesTrophy*
 - Elo formula with goal-difference multiplier as used by eloratings.net (World Football Elo Ratings)
-
-## Suggested 5-minute video walkthrough
-
-1. Problem and output: README "Problem" plus the probability chart (30 s)
-2. `team_names.py` and `data_pipeline.py`: harmonisation, snapshots, as-of join (75 s)
-3. `features.py`: `TeamTracker`, read-then-update (no leakage), time split (60 s)
-4. `notebooks/model_comparison.ipynb`: same split for all models, results table, why Logistic Regression (60 s)
-5. `simulate_season.py`: Monte Carlo, backtest vs baselines, live table (60 s)
-6. Conclusion and limitations (15 s)
