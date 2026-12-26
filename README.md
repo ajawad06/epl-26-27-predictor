@@ -1,4 +1,4 @@
-# Premier League 2026/27 Predictor
+# Premier League 26/27 Predictor
 
 Machine Learning Project
 
