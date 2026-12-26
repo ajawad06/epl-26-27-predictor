@@ -1,5 +1,5 @@
 // Small building blocks shared by every page.
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, Suspense, use, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { clubName, useData } from "../data";
 
 /** A ref and a flag that turns true once that element is scrolled into view. */
@@ -46,10 +46,17 @@ export function useTip() {
   });
 }
 
-/** The club's logo. Files are named after the club, such as man-city.svg. */
-export function Crest({ team, alt = "" }: { team: string; alt?: string }) {
-  const file = team.toLowerCase().replace("'", "").replaceAll(" ", "-");
-  return <img className="crest" src={`${import.meta.env.BASE_URL}logos/${file}.svg`} alt={alt} />;
+// The badges load beside the page, so the title does not wait for them
+const logos = import("../logos").then((m) => m.LOGOS).catch((): Record<string, string> => ({}));
+
+/** The club's logo. Files are named after the club, such as man-city.webp. */
+export function Crest(props: { team: string; alt?: string }) {
+  return <Suspense fallback={<span className="crest" />}><Badge {...props} /></Suspense>;
+}
+
+function Badge({ team, alt = "" }: { team: string; alt?: string }) {
+  const name = team.toLowerCase().replace("'", "").replaceAll(" ", "-");
+  return <img className="crest" src={use(logos)[name]} alt={alt} />;
 }
 
 /** A club's name in the size of the text around it, which opens a list to pick another. */
