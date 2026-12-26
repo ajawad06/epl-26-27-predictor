@@ -77,9 +77,9 @@ footer :focus-visible { outline-color: #fff; }
 
 .loading { min-height: 60vh; display: grid; place-items: center; color: var(--ink-2); }
 
-/* Home: the trophy photographed in a studio, in front of a poster */
+/* Home: the trophy photographed in a studio, cutting through a poster */
 .stage { position: relative; overflow: hidden; height: clamp(560px, calc(100svh - 118px), 940px); }
-.trophy { position: absolute; inset: 0 0 0 48%; }
+.trophy { position: absolute; inset: 0; margin: auto; height: min(100%, 62vw); } /* never wider than the gap in the title */
 .trophy canvas { display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 700ms ease-out; }
 .trophy[data-ready] canvas { opacity: 1; }
 /* A note on slow connections. It waits a moment so fast ones never see it */
@@ -87,10 +87,15 @@ footer :focus-visible { outline-color: #fff; }
 @keyframes appear { from { opacity: 0; } }
 .trophy canvas:active { cursor: grabbing; }
 .poster {
-  position: absolute; inset: 0; pointer-events: none; padding-left: var(--edge); margin-left: -0.065em;
-  display: flex; flex-direction: column; justify-content: center;
-  font: 760 min(18.6vw, 30.5svh)/0.93 var(--body); letter-spacing: -0.055em;
+  position: absolute; inset: 0; pointer-events: none;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: min(20vw, 34svh); align-content: center;
+  font: 760 min(10.6vw, 18.2svh)/0.93 var(--body); letter-spacing: -0.055em;
 }
+.poster span:nth-child(odd) { text-align: right; }
+/* The numbers are as wide as the words above them */
+.poster span:nth-child(n + 3) { font-size: 2.95em; line-height: 0.86; }
+.poster span:nth-child(3) { letter-spacing: 0.005em; margin-right: -0.035em; }
+.poster span:nth-child(4) { margin-left: -0.03em; }
 
 /* Home: every club's place through the season */
 .race-stage { padding: 76px 0 40px; overflow: hidden; }
@@ -273,9 +278,9 @@ ul.pitch .empty { border: 2px dashed rgb(255 255 255 / 0.5); background: none; }
   .foot-team { grid-column: 1 / -1; }
   .game-side { font-size: 0; } /* the badges name the clubs, there is no room for words */
   .final { --room: calc(100% - var(--edge) - 196px); }
-  .stage { display: flex; flex-direction: column-reverse; height: auto; padding-top: 62vw; }
-  .trophy { position: relative; inset: auto; height: clamp(440px, 58svh, 640px); }
-  .poster { font-size: 25vw; justify-content: flex-start; }
+  .stage { height: 108vw; }
+  .trophy { height: 96vw; }
+  .poster { font-size: 7.5vw; column-gap: 39vw; }
   .versus { grid-template-columns: minmax(0, 1fr) auto; font-size: 24px; gap: 4px 12px; padding-block: 16px 18px; }
   .versus-club:first-child { grid-column: 1; }
   .versus-club:last-child { grid-column: 1; grid-row: 2; flex-direction: row-reverse; justify-content: flex-end; }

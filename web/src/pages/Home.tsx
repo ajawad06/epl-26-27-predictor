@@ -1,4 +1,4 @@
-// Home: a poster with the trophy standing in front, the season as a race,
+// Home: a poster with the trophy cutting through the title, the season as a race,
 // then the next round of games.
 import { lazy, Suspense, useState } from "react";
 import NextGames from "../components/NextGames";
@@ -16,7 +16,10 @@ export default function Home() {
   return (
     <>
       <section className="stage">
-        <h1 className="poster"><span>Premier</span> <span>League</span> <span>26/27</span></h1>
+        {/* The trophy stands between the words, and in place of the slash in 26/27 */}
+        <h1 className="poster" aria-label="Premier League 26/27">
+          {["Premier", "League", "26", "27"].map((part) => <span key={part} aria-hidden="true">{part}</span>)}
+        </h1>
         <Suspense fallback={<div className="trophy" />}>
           <Trophy champions={season.champions} season={season.season} winner={winner} />
         </Suspense>
