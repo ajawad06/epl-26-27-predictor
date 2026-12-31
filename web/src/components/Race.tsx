@@ -7,6 +7,7 @@ import { CLUB_COLOUR, clubName, useData, type Probs, type SeasonData } from "../
 
 const WEEKS = 38;
 const W = 1000, H = 1000; // drawing units, stretched to fit
+const START = 10; // a little room before week 1, so the round line ends are not cut
 const x = (week: number) => ((week - 1) / (WEEKS - 1)) * W;
 const y = (place: number) => ((place + 0.5) / 20) * H;
 
@@ -66,7 +67,7 @@ export default function Race({ onWinner }: { onWinner: (team: string) => void })
         const el = heads.current.get(name);
         if (el) { el.style.left = `${(x(now) / W) * 100}%`; el.style.top = `${(y(from + (to - from) * ease) / H) * 100}%`; }
       });
-      shown.current?.setAttribute("width", String(x(now)));
+      shown.current?.setAttribute("width", String(x(now) + START));
       setWeek(Math.floor(now));
       if (now === WEEKS) onWinner(winner);
     };
@@ -93,7 +94,7 @@ export default function Race({ onWinner }: { onWinner: (team: string) => void })
       </div>
       <div className="race-field" ref={field} data-focus={focus ? "" : undefined}>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-          <clipPath id="shown"><rect ref={shown} width="0" height={H} /></clipPath>
+          <clipPath id="shown"><rect ref={shown} x={-START} width="0" height={H} /></clipPath>
           <g clipPath="url(#shown)">
             {/* The top four get their colours and are drawn last, on top of the rest */}
             {[...places].sort((a, b) => b[1][WEEKS - 1] - a[1][WEEKS - 1]).map(([name, p]) => (
